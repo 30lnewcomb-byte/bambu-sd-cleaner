@@ -1,0 +1,4 @@
+# Generated user configuration
+config/user.psd1
+config/card.identity.json
+*.log
