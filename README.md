@@ -24,6 +24,18 @@ The card calibration process creates a small utility identity file. The utility 
 
 If a card was reformatted and the calibration file is gone, the utility should explain that the card needs to be calibrated again rather than treating missing factory files as an error.
 
+## Card identity
+
+The first implementation uses a small randomly generated calibration identifier. The configured card must positively present that identifier before cleanup is enabled. A drive letter alone is **never** considered an identity because Windows can assign different letters to removable media.
+
+The project can later add additional non-destructive signals such as filesystem type, volume metadata, and stable Windows storage identifiers. These should strengthen identification without becoming brittle requirements that reject a legitimately reformatted or user-purchased card.
+
+## Cleanup rules
+
+Cleanup is allowlist-based. Users can edit their configuration and decide which relative directories and file extensions are candidates for cleanup. The engine does not delete unknown files simply because they look like recordings.
+
+The default rules are only starting examples. They are not a claim that every Bambu firmware version uses exactly those paths or file extensions.
+
 ## Planned workflow
 
 ```text
@@ -57,6 +69,10 @@ Early project scaffold. The first implementation focuses on configuration, card 
 - A removable microSD card
 
 The project should remain usable without TensorFlow.
+
+## Development philosophy
+
+The project is intentionally modular. Users should be able to change the cleanup rules, prompts, mascot, and other behavior by editing the open source code/configuration. The optional AI layer should never be required for basic cleanup.
 
 ## License
 
