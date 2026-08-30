@@ -37,3 +37,28 @@ jobs:
             }
           }
           Write-Host "PowerShell syntax checks passed."
+
+      - name: Validate repository structure
+        shell: pwsh
+        run: |
+          $required = @(
+            'README.md',
+            'setup.ps1',
+            'src/Invoke-BambuSdCleaner.ps1',
+            'src/Get-BambuSdCard.ps1',
+            'src/Get-CleanupPlan.ps1',
+            'src/Show-CleanupPreview.ps1',
+            'src/Test-BambuSdCleaner.ps1',
+            'config/cleanup-rules.example.psd1',
+            'docs/SAFETY.md',
+            'docs/CONFIGURATION.md',
+            'docs/AI_BOUNDARY.md',
+            'docs/ROADMAP.md'
+          )
+
+          $missing = @($required | Where-Object { -not (Test-Path -LiteralPath $_ -PathType Leaf) })
+          if ($missing.Count -gt 0) {
+            throw "Required project files are missing:`n$($missing -join "`n")"
+          }
+
+          Write-Host "Repository structure check passed."
